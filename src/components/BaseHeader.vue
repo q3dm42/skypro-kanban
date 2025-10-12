@@ -12,7 +12,10 @@
           >
             Создать новую задачу
           </button>
-          <button class="header__user _hover02" @click="$emit('open-settings')">
+          <button
+            class="header__user _hover02"
+            @click="$emit('open-settings', $event)"
+          >
             Ivan Ivanov
           </button>
         </nav>

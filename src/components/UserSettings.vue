@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="root"
     :style="{ display: visible ? 'block' : 'none' }"
     class="header__pop-user-set pop-user-set"
     id="user-set-target"
@@ -22,13 +23,29 @@
 </template>
 
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from "vue";
+
 const props = defineProps({
   visible: Boolean,
   theme: String,
   name: { type: String, default: "Ivan Ivanov" },
   email: { type: String, default: "ivan.ivanov@gmail.com" },
 });
-const emits = defineEmits(["toggle-theme", "open-exit", "close"]);
+const emit = defineEmits(["toggle-theme", "open-exit", "close"]);
+
+const root = ref(null);
+
+function handleDocumentClick(e) {
+  if (!props.visible) return;
+  if (root.value && !root.value.contains(e.target)) {
+    emit("close");
+  }
+}
+
+onMounted(() => document.addEventListener("click", handleDocumentClick));
+onBeforeUnmount(() =>
+  document.removeEventListener("click", handleDocumentClick)
+);
 </script>
 
 <style scoped>

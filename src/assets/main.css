@@ -118,6 +118,17 @@ body {
     color: #FFFFFF;
 }
 
+.loading-global {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 40px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #565EEF;
+}
+
 .pop-user-set:target,
 .pop-exit:target,
 .pop-new-card:target,
@@ -241,7 +252,7 @@ body {
     line-height: 21px;
     font-weight: 500;
     letter-spacing: -0.14px;
-    color: #FFFFFF;
+    color: var(--palette-navy-60, #565EEF);
 }
 
 .pop-exit__exit-no a {
