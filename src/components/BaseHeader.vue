@@ -19,6 +19,13 @@
             Ivan Ivanov
           </button>
         </nav>
+        <UserSettings
+          :visible="props.settingsVisible"
+          :theme="props.theme"
+          @toggle-theme="$emit('toggle-theme', $event)"
+          @open-exit="$emit('open-exit')"
+          @close="$emit('close-settings')"
+        />
       </div>
     </div>
   </header>
@@ -26,10 +33,14 @@
 
 <script setup>
 import { computed } from "vue";
+import UserSettings from "./UserSettings.vue";
 import logo from "../assets/images/logo.svg";
 import logoDark from "../assets/images/logo_dark.svg";
 
-const props = defineProps({ theme: { type: String, default: "light" } });
+const props = defineProps({
+  theme: { type: String, default: "light" },
+  settingsVisible: { type: Boolean, default: false },
+});
 
 const currentLogo = computed(() => (props.theme === "dark" ? logoDark : logo));
 </script>

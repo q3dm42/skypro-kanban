@@ -12,18 +12,14 @@
       @close="closeModals"
       @delete="deleteTask"
     />
-    <UserSettings
-      :visible="settingsVisible"
-      :theme="theme"
-      @toggle-theme="onToggleTheme"
-      @open-exit="openExit"
-      @close="settingsVisible = false"
-    />
-
     <BaseHeader
       :theme="theme"
+      :settings-visible="settingsVisible"
       @open-new="openNewCard"
       @open-settings="openSettings"
+      @toggle-theme="onToggleTheme"
+      @open-exit="openExit"
+      @close-settings="settingsVisible = false"
     />
 
     <main class="main">
@@ -63,7 +59,6 @@ import Task from "../components/Task.vue";
 import TaskModal from "../components/TaskModal.vue";
 import NewCardModal from "../components/NewCardModal.vue";
 import ExitModal from "../components/ExitModal.vue";
-import UserSettings from "../components/UserSettings.vue";
 
 const columns = ref([
   { id: 1, title: "Без статуса" },
