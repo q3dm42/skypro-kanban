@@ -1022,7 +1022,7 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
     flex-direction: column;
     align-items: flex-start;
     justify-content: stretch;
-    padding: 15px 13px 19px;
+    padding: 14px;
 }
 
 .card__group {
@@ -1061,20 +1061,23 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
 
 .card__theme p._orange,
 .categories__theme p._orange {
-    background-color: #FF6D00;
-    color: #FFE4C2;
+    /* label background: light orange, text: orange */
+    background-color: #FFE4C2;
+    color: #FF6D00;
 }
 
 .card__theme p._green,
 .categories__theme p._green {
-    background-color: #06B16E;
-    color: #B4FDD1;
+    /* label background: light green, text: green */
+    background-color: #B4FDD1;
+    color: #06B16E;
 }
 
 .card__theme p._purple,
 .categories__theme p._purple {
-    background-color: #9A48F1;
-    color: #E9D4FF;
+    /* label background: light purple, text: purple */
+    background-color: #E9D4FF;
+    color: #9A48F1;
 }
 
 .card__theme._orange,
@@ -1174,7 +1177,7 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
         flex-direction: column;
         align-items: flex-start;
         justify-content: stretch;
-        padding: 15px 13px 19px;
+        padding: 14px;
     }
 }
 
