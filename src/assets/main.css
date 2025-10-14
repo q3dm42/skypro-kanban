@@ -797,6 +797,22 @@ body {
     top: 20px;
 }
 
+.pop-browse__block .card__theme p._orange {
+    background-color: #FFE4C2;
+    color: #FF6D00;
+}
+
+.pop-browse__block .card__theme p._green {
+    background-color: #B4FDD1;
+    color: #06B16E;
+}
+
+.pop-browse__block .card__theme p._purple {
+    background-color: #E9D4FF;
+    color: #9A48F1;
+}
+
+
 .status__theme._active {
     background: #94A6BE;
     color: #fff;
@@ -841,6 +857,8 @@ body {
     height: 30px;
     margin-bottom: 10px;
     padding: 0 14px;
+    font-size: 14px;
+    /* ensure 14px as requested */
 }
 
 .pop-browse__btn-browse .btn-group button, .pop-browse__btn-edit .btn-group button {

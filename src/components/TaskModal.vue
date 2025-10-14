@@ -74,14 +74,14 @@ import { computed, ref, watch } from "vue";
 const props = defineProps({ visible: Boolean, task: Object });
 import Calendar from "./Calendar.vue";
 
-const taskCategoryClass =
-  props.task?.category === "Web Design"
-    ? "_orange _active-category"
-    : props.task?.category === "Research"
-    ? "_green _active-category"
-    : props.task?.category === "Copywriting"
-    ? "_purple _active-category"
-    : "";
+const taskCategoryClass = computed(() => {
+  const c = props.task?.category;
+  if (!c) return "";
+  if (c === "Web Design") return "_orange _active-category";
+  if (c === "Research") return "_green _active-category";
+  if (c === "Copywriting") return "_purple _active-category";
+  return "";
+});
 
 const displayDate = ref(props.task?.date || "");
 
