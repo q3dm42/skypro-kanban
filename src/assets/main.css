@@ -96,19 +96,72 @@ body {
     color: #000000;
 }
 
+:root {
+    /* Palette */
+    --bg-page: #F1F1F1;
+    --bg-card: #FFFFFF;
+    --column-bg: #F8FBFF;
+    --text-primary: #0B1530;
+    --text-muted: #94A6BE;
+    --border: #D4DBE5;
+    --accent: #565EEF;
+
+    /* pill colors */
+    --pill-orange-bg: #FFE4C2;
+    --pill-orange-color: #FF6D00;
+    --pill-green-bg: #B4FDD1;
+    --pill-green-color: #06B16E;
+    --pill-purple-bg: #E9D4FF;
+    --pill-purple-color: #9A48F1;
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] {
+    --bg-page: #20202C;
+    /* page background */
+    --column-bg: none;
+    /* column / board background */
+    --bg-card: #20202C;
+    /* card / modal / header background */
+    --text-primary: #FFFFFF;
+    --text-muted: #4E5566;
+    --border: rgba(255, 255, 255, 0.04);
+    --accent: #565EEF;
+
+    --pill-orange-bg: #FF6D00;
+    --pill-orange-color: #FFFFFF;
+    --pill-green-bg: #06B16E;
+    --pill-green-color: #FFFFFF;
+    --pill-purple-bg: #9A48F1;
+    --pill-purple-color: #FFFFFF;
+}
+
 .wrapper {
     max-width: 100%;
     width: 100vw;
     min-height: 100vh;
-    overflow: hidden;
-    background-color: #F1F1F1;
+    overflow-x: hidden;
+    /* prevent horizontal scroll */
+    background-color: var(--bg-page);
 }
 
 .container {
     max-width: 1260px;
     width: 100%;
     margin: 0 auto;
-    padding: 0 30px;
+    padding: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .main__content {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .container {
+        padding: 0;
+    }
 }
 
 ._hover01:hover {
@@ -208,13 +261,14 @@ body {
 .pop-exit__block {
     display: block;
     margin: 0 auto;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     max-width: 370px;
     width: 100%;
     padding: 50px 60px;
     border-radius: 10px;
-    border: 0.7px solid #D4DBE5;
+    border: 0.7px solid var(--border);
     box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.13);
+    color: var(--text-primary);
 }
 
 .pop-exit__ttl h2 {
@@ -394,7 +448,7 @@ body {
 .pop-new-card__block {
     display: block;
     margin: 0 auto;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     max-width: 630px;
     width: 630px;
     /* let height be content-driven; use flex to place footer */
@@ -406,7 +460,7 @@ body {
     padding-bottom: 48px;
     padding-left: 30px;
     border-radius: 10px;
-    border: 0.7px solid #D4DBE5;
+    border: 0.7px solid var(--border);
     position: relative;
 }
 
@@ -730,12 +784,12 @@ body {
 .pop-browse__block {
     display: block;
     margin: 0 auto;
-    background-color: #FFFFFF;
+    background-color: var(--bg-card);
     max-width: 630px;
     width: 100%;
     padding: 40px 30px 38px;
     border-radius: 10px;
-    border: 0.7px solid #D4DBE5;
+    border: 0.7px solid var(--border);
     position: relative;
 }
 
@@ -1042,8 +1096,8 @@ body {
     width: 213px;
     height: 205px;
     border-radius: 10px;
-    border: 0.7px solid rgba(148, 166, 190, 0.4);
-    background: #FFF;
+    border: 0.7px solid var(--border);
+    background: var(--bg-card);
     box-shadow: 0px 10px 39px 0px rgba(26, 56, 101, 0.21);
     padding: 34px;
     text-align: center;
@@ -1056,8 +1110,8 @@ body {
 }
 
 html[data-theme="dark"] {
-    --bg-page: #0B1020;
-    --bg-surface: #0F1724;
+    --bg-page: #151419;
+    --bg-surface: ;
     --text-main: #E6EEF8;
     --text-muted: #9FB3C8;
     --accent: #6B73FF;
@@ -1076,7 +1130,7 @@ html[data-theme="dark"] .main {
 }
 
 html[data-theme="dark"] .cards__card {
-    background-color: #0B1220;
+    background-color: #20202C;
     border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
@@ -1094,6 +1148,75 @@ html[data-theme="dark"] .card__meta {
     color: var(--text-main);
 }
 
+html[data-theme="dark"] .subttl,
+html[data-theme="dark"] .calendar__ttl {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .calendar__p,
+html[data-theme="dark"] .date-create .calendar__p,
+html[data-theme="dark"] .date-create .calendar__p span,
+.calendar__p,
+.date-create .calendar__p,
+.date-create .calendar__p span {
+    color: #94A6BE;
+}
+
+html[data-theme="dark"] .main__column {
+    background: var(--column-bg);
+}
+
+html[data-theme="dark"] .pop-browse__ttl,
+html[data-theme="dark"] .form-browse__area,
+html[data-theme="dark"] .pop-browse__form .subttl,
+html[data-theme="dark"] .pop-browse__form .calendar__ttl {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .pop-new-card__ttl {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .pop-user-set__name,
+html[data-theme="dark"] .pop-user-set__theme p {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .card__date p,
+.card__date p {
+    color: #94A6BE;
+}
+
+html[data-theme="dark"] .header {
+    background-color: var(--bg-card);
+}
+
+html[data-theme="dark"] .form-browse__area,
+html[data-theme="dark"] .form-new__area,
+html[data-theme="dark"] .form-new__input,
+html[data-theme="dark"] .pop-browse__block .form-browse__area,
+html[data-theme="dark"] .pop-new-card__block .form-new__input {
+    background: var(--bg-card);
+    border: 0.7px solid rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .form-browse__area::placeholder,
+html[data-theme="dark"] .form-new__input::placeholder,
+html[data-theme="dark"] .form-new__area::placeholder {
+    color: #94A6BE;
+    /* hint color same in both themes */
+}
+
+.form-browse__area::placeholder,
+.form-new__input::placeholder,
+.form-new__area::placeholder,
+.pop-browse__block .form-browse__area::placeholder,
+.pop-new-card__block .form-new__input::placeholder {
+    color: #94A6BE;
+    opacity: 1;
+}
+
 
 html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
     background: rgba(255, 255, 255, 0.06);
@@ -1108,11 +1231,14 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
 .main__content {
     width: 100%;
     display: flex;
+    gap: 18px;
+    /* horizontal spacing between columns */
 }
 
 .main__column {
-    width: 20%;
-    margin: 0 auto;
+    flex: 0 0 220px;
+    width: 220px;
+    margin: 0;
     display: block;
 }
 
@@ -1136,7 +1262,8 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
 }
 
 .cards__item {
-    padding: 5px;
+    margin-bottom: 10px;
+    /* vertical spacing between cards */
     animation-name: card-animation;
     animation-duration: 500ms;
     animation-timing-function: linear;
@@ -1274,7 +1401,7 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
     letter-spacing: 0.2px;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (max-width: 1023px) {
     .main__block {
         width: 100%;
         margin: 0 auto;
@@ -1293,8 +1420,26 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
 
     .cards {
         width: 100%;
+        /* On small screens: show cards left-to-right inside each column, allow wrapping to next row
+           so there is no scrollbar and cards flow naturally. */
         display: flex;
-        overflow-y: auto;
+        flex-direction: row;
+        gap: 10px;
+        /* card gap */
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        overflow: visible;
+        /* avoid scrollbars */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* firefox */
+    }
+
+    .cards::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
     }
 
     .cards__card {
@@ -1385,7 +1530,7 @@ html[data-theme="dark"] .pop-user-set__theme input[type=checkbox] {
 @media screen and (max-width: 495px) {
     .container {
         width: 100%;
-        padding: 0 16px;
+        padding: 0;
     }
 
     .header__btn-main-new {

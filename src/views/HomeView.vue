@@ -30,21 +30,27 @@
           ref="loadingRef"
           tabindex="0"
         >
-          Данные загружаются
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="loading-text">Данные загружаются</p>
         </div>
-        <TaskDesk v-else>
-          <TaskColumn v-for="col in columns" :key="col.id" :title="col.title">
-            <Task
-              v-for="task in tasksByColumn(col.id)"
-              :key="task.id"
-              :title="task.title"
-              :date="task.date"
-              :category="task.category"
-              @open="openTask"
-              :data-id="task.id"
-            />
-          </TaskColumn>
-        </TaskDesk>
+
+        <div v-else>
+          <TaskDesk v-if="tasks.length">
+            <TaskColumn v-for="col in columns" :key="col.id" :title="col.title">
+              <Task
+                v-for="task in tasksByColumn(col.id)"
+                :key="task.id"
+                :title="task.title"
+                :date="task.date"
+                :category="task.category"
+                @open="openTask"
+                :data-id="task.id"
+              />
+            </TaskColumn>
+          </TaskDesk>
+
+          <div v-else class="empty-state">Задач нет</div>
+        </div>
       </div>
     </main>
   </div>
@@ -254,3 +260,39 @@ function deleteTask(taskId) {
   closeModals();
 }
 </script>
+
+<style scoped>
+.loading-global {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 40px 0;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(86, 94, 239, 0.12);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+.loading-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.empty-state {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>

@@ -44,3 +44,35 @@ const props = defineProps({
 
 const currentLogo = computed(() => (props.theme === "dark" ? logoDark : logo));
 </script>
+
+<style scoped>
+.header {
+  background: var(--bg-card);
+}
+.header__block {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header__logo img {
+  height: 28px;
+}
+.header__nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.header__btn-main-new {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+}
+.header__user {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+}
+</style>

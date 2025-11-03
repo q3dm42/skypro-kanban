@@ -33,7 +33,6 @@
                   placeholder="Введите описание задачи..."
                 ></textarea>
               </div>
-              <!-- date moved out to the right column (.pop-new-card__calendar) -->
               <div class="pop-new-card__categories categories">
                 <p class="categories__p subttl">Категория</p>
                 <div class="categories__themes">
@@ -80,7 +79,6 @@
               <Calendar v-model="date" />
             </div>
           </div>
-          <!-- footer: create button aligned to the right -->
           <div class="pop-new-card__footer">
             <button
               class="form-new__create _hover01"
@@ -114,10 +112,58 @@ function onCreate() {
     category: category.value,
     columnId: 1,
   });
-  // reset
   title.value = "";
   description.value = "";
   date.value = "";
   category.value = "Web Design";
 }
 </script>
+
+<style scoped>
+.pop-new-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-width: 375px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pop-new-card__block {
+  background: var(--bg-card);
+  max-width: 630px;
+  width: 100%;
+  padding: 20px 30px 48px;
+  border-radius: 10px;
+  border: 0.7px solid var(--border);
+}
+.pop-new-card__ttl {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+.pop-new-card__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+.form-new__input,
+.form-new__area {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 0.7px solid rgba(148, 166, 190, 0.4);
+  background: transparent;
+}
+.categories__theme p {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+</style>
