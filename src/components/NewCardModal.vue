@@ -33,15 +33,7 @@
                   placeholder="Введите описание задачи..."
                 ></textarea>
               </div>
-              <div class="form-new__block">
-                <label for="date" class="subttl">Дата</label>
-                <input
-                  v-model="date"
-                  type="text"
-                  id="date"
-                  placeholder="DD.MM.YY"
-                />
-              </div>
+              <!-- date moved out to the right column (.pop-new-card__calendar) -->
               <div class="pop-new-card__categories categories">
                 <p class="categories__p subttl">Категория</p>
                 <div class="categories__themes">
@@ -83,10 +75,20 @@
                   </div>
                 </div>
               </div>
-              <button class="form-new__create _hover01" type="submit">
-                Создать задачу
-              </button>
             </form>
+            <div class="pop-new-card__calendar">
+              <Calendar v-model="date" />
+            </div>
+          </div>
+          <!-- footer: create button aligned to the right -->
+          <div class="pop-new-card__footer">
+            <button
+              class="form-new__create _hover01"
+              type="submit"
+              @click="onCreate"
+            >
+              Создать задачу
+            </button>
           </div>
         </div>
       </div>
@@ -96,6 +98,7 @@
 
 <script setup>
 import { ref } from "vue";
+import Calendar from "./Calendar.vue";
 const props = defineProps({ visible: Boolean });
 const emits = defineEmits(["close", "create"]);
 
